@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DC_V4 } from "./lib/datacenter-ipv4";
+import { DC_V6 } from "./lib/datacenter-ipv6";
 
 // 1) 중국(CN) 접속 차단
 const BLOCKED_COUNTRIES = new Set(["CN"]);
@@ -21,6 +22,32 @@ function isDatacenter(ip: string): boolean {
     const a = DC_V4[mid * 2], b = DC_V4[mid * 2 + 1];
     if (n < a) hi = mid - 1;
     else if (n > b) lo = mid + 1;
+    else return true;
+  }
+  return false;
+}
+
+// IPv6 앞 64비트를 16진수 16자리로
+function v6Prefix(ip: string): string | null {
+  if (!ip.includes(":")) return null;
+  let [head, tail] = ip.split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail !== undefined ? (tail ? tail.split(":") : []) : [];
+  const parts = tail !== undefined ? [...h, ...Array(8 - h.length - t.length).fill("0"), ...t] : h;
+  if (parts.length < 4) return null;
+  return parts.slice(0, 4).map((x) => x.padStart(4, "0").toLowerCase()).join("");
+}
+
+function isDatacenterV6(ip: string): boolean {
+  const p = v6Prefix(ip);
+  if (!p) return false;
+  const count = DC_V6.length / 32;
+  let lo = 0, hi = count - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const a = DC_V6.slice(mid * 32, mid * 32 + 16), b = DC_V6.slice(mid * 32 + 16, mid * 32 + 32);
+    if (p < a) hi = mid - 1;
+    else if (p > b) lo = mid + 1;
     else return true;
   }
   return false;
@@ -49,7 +76,11 @@ export function middleware(req: NextRequest) {
     if (!ua || !req.headers.get("accept-language")) return page503();
     // 클라우드·데이터센터 IP에서 사람인 척 들어오면 차단
     const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "").trim();
-    if (ip && isDatacenter(ip)) return page503();
+    if (ip && (isDatacenter(ip) || isDatacenterV6(ip))) return page503();
+    // 해외 접속은 기록만 남김 (Vercel 로그에서 확인용)
+    if (country && country !== "KR") {
+      console.log(`[visit] ${country} ${req.headers.get("x-vercel-ip-city") || ""} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+    }
   }
   return NextResponse.next();
 }
