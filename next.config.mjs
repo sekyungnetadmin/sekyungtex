@@ -18,7 +18,11 @@ const nextConfig = {
 
   // 설치서비스 페이지는 제품 페이지로 합쳐서 메인으로 연결
   async redirects() {
-    return [{ source: "/ko/installation", destination: "/ko", permanent: true }];
+    return [
+      { source: "/ko/installation", destination: "/ko", permanent: true },
+      // 인스타그램 소개글 링크: sekyungtex.co.kr/ig → 인스타그램 유입으로 집계
+      { source: "/ig", destination: "/ko?utm_source=instagram&utm_medium=social", permanent: false },
+    ];
   },
 
   env: {
