@@ -90,10 +90,10 @@ export function middleware(req: NextRequest, ev: NextFetchEvent) {
   else if (!ua || !req.headers.get("accept-language")) result = "block-nolang"; // 브라우저·언어 정보 없음
   else if (ip && (isDatacenter(ip) || isDatacenterV6(ip))) result = "block-datacenter"; // 클라우드 서버 IP
 
-  // 모든 방문 기록 (페이지 안 이동·미리 불러오기·API 요청은 중복이라 제외)
+  // 통과한 방문만 기록, 차단된 건 저장 안 함 (페이지 안 이동·미리 불러오기·API 요청은 중복이라 제외)
   // (브라우저는 페이지 직접 열 때 sec-fetch-dest=document, 내부 이동은 empty로 보냄)
   const dest = req.headers.get("sec-fetch-dest");
-  if ((!dest || dest === "document") && !req.nextUrl.pathname.startsWith("/api")) {
+  if (!result.startsWith("block") && (!dest || dest === "document") && !req.nextUrl.pathname.startsWith("/api")) {
     let city = req.headers.get("x-vercel-ip-city") || "";
     try { city = decodeURIComponent(city); } catch {}
     console.log(`[visit] ${result} ${country} ${city} ${ip} ${req.nextUrl.pathname} | ${ua}`);
