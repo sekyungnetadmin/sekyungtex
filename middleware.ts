@@ -96,6 +96,8 @@ export function middleware(req: NextRequest, ev: NextFetchEvent) {
       let city = req.headers.get("x-vercel-ip-city") || "";
       try { city = decodeURIComponent(city); } catch {}
       console.log(`[visit] ${country} ${city} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+      // 페이지 안에서 이동·미리 불러오기 요청은 중복이라 저장 안 함
+      if (!req.headers.get("rsc") && !req.headers.get("next-router-prefetch") && !req.nextUrl.pathname.startsWith("/api"))
       saveVisit(ev, {
         country, city, ip,
         path: req.nextUrl.pathname + req.nextUrl.search,
