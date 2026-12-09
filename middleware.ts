@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
 import { DC_V4 } from "./lib/datacenter-ipv4";
 import { DC_V6 } from "./lib/datacenter-ipv6";
 
@@ -63,7 +63,21 @@ const page503 = () =>
     }
   );
 
-export function middleware(req: NextRequest) {
+// 해외 방문 기록을 Supabase에 저장 (Vercel 무료는 로그가 1시간만 남아서)
+function saveVisit(ev: NextFetchEvent, row: Record<string, string>) {
+  const url = (process.env.SUPABASE_URL || "").trim();
+  const key = (process.env.SUPABASE_ANON_KEY || "").trim();
+  if (!url || !key) return;
+  ev.waitUntil(
+    fetch(`${url}/rest/v1/site_visits`, {
+      method: "POST",
+      headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json", prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    }).catch(() => {})
+  );
+}
+
+export function middleware(req: NextRequest, ev: NextFetchEvent) {
   const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
   if (BLOCKED_COUNTRIES.has(country)) return page503();
 
@@ -79,7 +93,16 @@ export function middleware(req: NextRequest) {
     if (ip && (isDatacenter(ip) || isDatacenterV6(ip))) return page503();
     // 해외 접속은 기록만 남김 (Vercel 로그에서 확인용)
     if (country && country !== "KR") {
-      console.log(`[visit] ${country} ${req.headers.get("x-vercel-ip-city") || ""} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+      let city = req.headers.get("x-vercel-ip-city") || "";
+      try { city = decodeURIComponent(city); } catch {}
+      console.log(`[visit] ${country} ${city} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+      saveVisit(ev, {
+        country, city, ip,
+        path: req.nextUrl.pathname + req.nextUrl.search,
+        ua,
+        referer: req.headers.get("referer") || "",
+        lang: req.headers.get("accept-language") || "",
+      });
     }
   }
   return NextResponse.next();
