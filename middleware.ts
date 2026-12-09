@@ -63,7 +63,7 @@ const page503 = () =>
     }
   );
 
-// 해외 방문 기록을 Supabase에 저장 (Vercel 무료는 로그가 1시간만 남아서)
+// 방문 기록을 Supabase에 저장 (Vercel 무료는 로그가 1시간만 남아서)
 function saveVisit(ev: NextFetchEvent, row: Record<string, string>) {
   const url = (process.env.SUPABASE_URL || "").trim();
   const key = (process.env.SUPABASE_ANON_KEY || "").trim();
@@ -79,35 +79,32 @@ function saveVisit(ev: NextFetchEvent, row: Record<string, string>) {
 
 export function middleware(req: NextRequest, ev: NextFetchEvent) {
   const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
-  if (BLOCKED_COUNTRIES.has(country)) return page503();
-
   const ua = req.headers.get("user-agent") || "";
-  const isGoodBot = GOOD_BOT.test(ua);
-  if (!isGoodBot) {
-    // 자동화 도구 이름이 보이면 차단
-    if (BAD_UA.test(ua)) return page503();
-    // 브라우저 정보가 아예 없거나, 사람 브라우저가 항상 보내는 언어 정보가 없으면 차단
-    if (!ua || !req.headers.get("accept-language")) return page503();
-    // 클라우드·데이터센터 IP에서 사람인 척 들어오면 차단
-    const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "").trim();
-    if (ip && (isDatacenter(ip) || isDatacenterV6(ip))) return page503();
-    // 해외 접속은 기록만 남김 (Vercel 로그에서 확인용)
-    if (country && country !== "KR") {
-      let city = req.headers.get("x-vercel-ip-city") || "";
-      try { city = decodeURIComponent(city); } catch {}
-      console.log(`[visit] ${country} ${city} ${ip} ${req.nextUrl.pathname} | ${ua}`);
-      // 페이지 안에서 이동·미리 불러오기 요청은 중복이라 저장 안 함
-      if (!req.headers.get("rsc") && !req.headers.get("next-router-prefetch") && !req.nextUrl.pathname.startsWith("/api"))
-      saveVisit(ev, {
-        country, city, ip,
-        path: req.nextUrl.pathname + req.nextUrl.search,
-        ua,
-        referer: req.headers.get("referer") || "",
-        lang: req.headers.get("accept-language") || "",
-      });
-    }
+  const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "").trim();
+
+  // 결과 판정: ok(사람 통과) / bot(정식 로봇 통과) / block-...(차단)
+  let result = "ok";
+  if (BLOCKED_COUNTRIES.has(country)) result = "block-country";
+  else if (GOOD_BOT.test(ua)) result = "bot";
+  else if (BAD_UA.test(ua)) result = "block-tool"; // 자동화 도구 이름
+  else if (!ua || !req.headers.get("accept-language")) result = "block-nolang"; // 브라우저·언어 정보 없음
+  else if (ip && (isDatacenter(ip) || isDatacenterV6(ip))) result = "block-datacenter"; // 클라우드 서버 IP
+
+  // 모든 방문 기록 (페이지 안 이동·미리 불러오기·API 요청은 중복이라 제외)
+  if (!req.headers.get("rsc") && !req.nextUrl.searchParams.has("_rsc") && req.headers.get("purpose") !== "prefetch" && !req.headers.get("next-router-prefetch") && !req.nextUrl.pathname.startsWith("/api")) {
+    let city = req.headers.get("x-vercel-ip-city") || "";
+    try { city = decodeURIComponent(city); } catch {}
+    console.log(`[visit] ${result} ${country} ${city} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+    saveVisit(ev, {
+      result, country, city, ip,
+      path: req.nextUrl.pathname + req.nextUrl.search,
+      ua,
+      referer: req.headers.get("referer") || "",
+      lang: req.headers.get("accept-language") || "",
+    });
   }
-  return NextResponse.next();
+
+  return result.startsWith("block") ? page503() : NextResponse.next();
 }
 
 export const config = {
