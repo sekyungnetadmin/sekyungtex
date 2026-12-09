@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Analytics } from '@vercel/analytics/react';
 import GoogleAnalytics from './GoogleAnalytics';
 import NoImageSave from './NoImageSave';
+import PageTrack from './PageTrack';
 
 export const metadata = {
   title: "SekyungNET - Industrial Sports Netting Manufacturer",
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body>
         {children}
         <NoImageSave />
+        <PageTrack />
         <Analytics />
       </body>
     </html>
