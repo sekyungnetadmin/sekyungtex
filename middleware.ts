@@ -68,6 +68,13 @@ function isCloudflare(ip: string): boolean {
   return !!p && CF_V6.some(([a, b]) => p >= a && p <= b);
 }
 
+// 일반 사용자가 쓰는 구글 프록시 대역(크롬 등) — 데이터센터 목록에 있지만 사람이라 허용
+function isUserProxy(ip: string): boolean {
+  // 162.120.128.0/17
+  const m = ip.match(/^162\.120\.(\d+)\./);
+  return !!m && +m[1] >= 128;
+}
+
 const page503 = () =>
   new NextResponse(
     "<html><head><title>503 Service Temporarily Unavailable</title></head>" +
@@ -103,7 +110,7 @@ export function middleware(req: NextRequest, ev: NextFetchEvent) {
   else if (GOOD_BOT.test(ua)) result = "bot";
   else if (BAD_UA.test(ua)) result = "block-tool"; // 자동화 도구 이름
   else if (!ua || !req.headers.get("accept-language")) result = "block-nolang"; // 브라우저·언어 정보 없음
-  else if (ip && (isDatacenter(ip) || isDatacenterV6(ip) || isCloudflare(ip))) result = "block-datacenter"; // 클라우드 서버 IP
+  else if (ip && !isUserProxy(ip) && (isDatacenter(ip) || isDatacenterV6(ip) || isCloudflare(ip))) result = "block-datacenter"; // 클라우드 서버 IP
 
   // 통과한 방문만 기록, 차단된 건 저장 안 함 (페이지 안 이동·미리 불러오기·API 요청은 중복이라 제외)
   // (브라우저는 페이지 직접 열 때 sec-fetch-dest=document, 내부 이동은 empty로 보냄)
