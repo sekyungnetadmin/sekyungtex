@@ -75,10 +75,12 @@ function isUserProxy(ip: string): boolean {
   return !!m && +m[1] >= 128;
 }
 
-const page503 = () =>
+// 원인 확인용 코드를 페이지 소스 끝에 숨겨둠 (화면엔 안 보임)
+const page503 = (code = "") =>
   new NextResponse(
     "<html><head><title>503 Service Temporarily Unavailable</title></head>" +
-      "<body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>",
+      "<body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>" +
+      (code ? `<!-- ${code} -->` : ""),
     {
       status: 503,
       headers: { "content-type": "text/html; charset=utf-8", "retry-after": "3600", "cache-control": "no-store" },
@@ -128,7 +130,11 @@ export function middleware(req: NextRequest, ev: NextFetchEvent) {
     });
   }
 
-  return result.startsWith("block") ? page503() : NextResponse.next();
+  if (result.startsWith("block")) {
+    console.log(`[block] ${result} ${country} ${ip} ${req.nextUrl.pathname} | ${ua}`);
+    return page503(`${result.replace("block-", "")} ${ip}`);
+  }
+  return NextResponse.next();
 }
 
 export const config = {
