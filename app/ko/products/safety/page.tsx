@@ -2,7 +2,7 @@ import ProductPage, { Note } from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
-   title: "산업용 안전망 · 축구망 · 비구방지망 휀스 |Safety Net Manufacturer | 세경네트",
+   title: "안전 그물망 · 축구장 그물망 · 비구방지망 제조 | 세경네트",
   description:
     "건설 현장 사망 사고 예방을 위한 추락방지망, 비계망, 낙하물 방지망, 산업용 보호망 전문 생산. KS/ISO 인증, 맞춤 제작 가능.",
   keywords: [

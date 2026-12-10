@@ -2,7 +2,7 @@ import ProductPage, { Note } from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
-  title: "양식장 그물망 · 어업용 그물 제조 | PE 내염성 어망 | 세경넷",
+  title: "양식장 그물망 · 어업용 그물 제조 | PE 내염성 어망 | 세경네트",
   description:
     "내염성과 내구성이 뛰어난 양식장 그물망, 해양 어업용 그물, 해상 가두리 망 제작. 바닷물 부식 방지 PE 소재, 맞춤 생산 및 빠른 납기.",
   keywords: [
