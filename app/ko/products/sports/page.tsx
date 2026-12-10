@@ -2,6 +2,16 @@ import ProductPage, { Note } from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
+  alternates: { canonical: "https://sekyungtex.co.kr/ko/products/sports" },
+  openGraph: {
+    title: "야구망 · 야구 그물망 · 비구방지망 제조 | 세경네트",
+    description: "야구 그물망, 야구장 그물망, 그물망휀스, 비구방지망 휀스, 스포츠시설 휀스 전문 제조. 고강도 PE 무결편직 구조로 내구성 우수. 현장 맞춤 제작 및 납품.",
+    url: "https://sekyungtex.co.kr/ko/products/sports",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "야구망 · 야구 그물망 · 비구방지망 제조 | 세경네트",
   description:
     "야구 그물망, 야구장 그물망, 그물망휀스, 비구방지망 휀스, 스포츠시설 휀스 전문 제조. 고강도 PE 무결편직 구조로 내구성 우수. 현장 맞춤 제작 및 납품.",

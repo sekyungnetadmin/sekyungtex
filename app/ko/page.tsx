@@ -1,4 +1,13 @@
 export const metadata = {
+  openGraph: {
+    title: "그물망 제조 | 골프망 · 야구망 · 안전망 · 어망 | 세경네트",
+    description: "세경네트는 골프 그물망, 야구 그물망, 안전망, 어망 등 그물망을 직접 제조 및 공급하는 전문 기업입니다. 맞춤 제작 및 현장 설치 가능합니다.",
+    url: "https://sekyungtex.co.kr/ko",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "그물망 제조 | 골프망 · 야구망 · 안전망 · 어망 | 세경네트",
   description:
     "세경네트는 골프 그물망, 야구 그물망, 안전망, 어망 등 그물망을 직접 제조 및 공급하는 전문 기업입니다. 맞춤 제작 및 현장 설치 가능합니다.",

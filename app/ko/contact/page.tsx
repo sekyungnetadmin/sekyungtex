@@ -2,6 +2,15 @@ import ContactForm from "@/components/ko/ContactForm";
 import { CONTACT } from "@/components/ko/site";
 
 export const metadata = {
+  openGraph: {
+    title: "견적 문의 | 골프망 · 야구망 · 안전망 · 어망 | 세경네트",
+    description: "골프망, 야구망, 안전망, 스키장 안전망, 어망 견적 문의 및 카탈로그 요청. 도면이나 현장 사진을 보내주시면 빠르게 회신드립니다.",
+    url: "https://sekyungtex.co.kr/ko/contact",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "견적 문의 | 골프망 · 야구망 · 안전망 · 어망 | 세경네트",
   description: "골프망, 야구망, 안전망, 스키장 안전망, 어망 견적 문의 및 카탈로그 요청. 도면이나 현장 사진을 보내주시면 빠르게 회신드립니다.",
   alternates: { canonical: "https://sekyungtex.co.kr/ko/contact" },

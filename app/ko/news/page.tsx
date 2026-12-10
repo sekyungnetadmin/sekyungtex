@@ -2,6 +2,15 @@ import Link from "next/link";
 import { getPosts } from "@/lib/news";
 
 export const metadata = {
+  openGraph: {
+    title: "News | 그물 정보 · 회사 소식 | 세경네트",
+    description: "세경네트의 그물 정보 글과 회사 소식을 모았습니다. 골프망, 야구망, 안전망, 어망 소재와 시공 이야기.",
+    url: "https://sekyungtex.co.kr/ko/news",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "News | 그물 정보 · 회사 소식 | 세경네트",
   description: "세경네트의 그물 정보 글과 회사 소식을 모았습니다. 골프망, 야구망, 안전망, 어망 소재와 시공 이야기.",
   alternates: { canonical: "https://sekyungtex.co.kr/ko/news" },

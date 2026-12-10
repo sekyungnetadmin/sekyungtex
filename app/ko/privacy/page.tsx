@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { CONTACT } from "@/components/ko/site";
 
 export const metadata: Metadata = {
+  openGraph: {
+    title: "개인정보처리방침 | 세경네트",
+    description: "개인정보처리방침 | 세경네트",
+    url: "https://sekyungtex.co.kr/ko/privacy",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "개인정보처리방침 | 세경네트",
   alternates: { canonical: "/ko/privacy" },
 };

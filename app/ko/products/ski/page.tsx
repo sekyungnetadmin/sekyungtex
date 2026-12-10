@@ -2,6 +2,16 @@ import ProductPage, { Note } from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
+  alternates: { canonical: "https://sekyungtex.co.kr/ko/products/ski" },
+  openGraph: {
+    title: "스키장 안전망 · 슬로프 보호망 제조 | Ski Slope Safety Net | 세경네트",
+    description: "스키장 슬로프 보호 안전망, 스키 펜스, 충돌 완화 네트 제조 설치. 고강도 PE 재질 및 UV 코팅 적용.",
+    url: "https://sekyungtex.co.kr/ko/products/ski",
+    siteName: "세경네트",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "https://sekyungtex.co.kr/og-image.jpg", width: 1200, height: 630 }],
+  },
   title: "스키장 안전망 · 슬로프 보호망 제조 | Ski Slope Safety Net | 세경네트",
   description:
     "스키장 슬로프 보호 안전망, 스키 펜스, 충돌 완화 네트 제조 설치. 고강도 PE 재질 및 UV 코팅 적용.",
