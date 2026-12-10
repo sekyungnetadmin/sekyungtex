@@ -2,7 +2,7 @@ import ProductPage, { Note } from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
-  title: "야구 그물망 · 야구망 · 비구방지망 제조 | 세경네트",
+  title: "야구망 · 야구 그물망 · 비구방지망 제조 | 세경네트",
   description:
     "야구 그물망, 야구장 그물망, 그물망휀스, 비구방지망 휀스, 스포츠시설 휀스 전문 제조. 고강도 PE 무결편직 구조로 내구성 우수. 현장 맞춤 제작 및 납품.",
   keywords: [

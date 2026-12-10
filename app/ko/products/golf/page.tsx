@@ -2,7 +2,7 @@ import ProductPage from "@/components/ko/ProductPage";
 import { IMG } from "@/components/ko/site";
 
 export const metadata = {
-  title: "골프 그물망 · 골프망 제조 | 골프 연습장 안전망 | 세경네트",
+  title: "골프망 · 골프 그물망 제조 | 골프 연습장 안전망 | 세경네트",
   description:
     "세경네트는 골프 그물망, 골프망, 골프 연습장 안전망, 드라이빙레인지 방호망을 직접 제조합니다. 고강도 PE 무결절 방식, 맞춤 제작 및 설치 지원. 전국 납품 가능.",
   keywords: [
